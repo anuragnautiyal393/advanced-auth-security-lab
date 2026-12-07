@@ -1,5 +1,5 @@
 const errorHandler = (err, req, res, next) => {
-    console.log(err.message, err.code);
+    console.error('FULL ERROR:', err);
 
     let errors = {
         email: '',
