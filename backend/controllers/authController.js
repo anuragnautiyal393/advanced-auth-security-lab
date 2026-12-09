@@ -178,7 +178,13 @@ const currentUser=async (req,res)=>{
             
             await user.save();
 
-            const resetLink=`http://localhost:5173/reset-password?token=${resetToken}&email=${user.email}`;
+            
+            const frontendUrl = process.env.CLIENT_URL;
+            const resetUrl = new URL('/reset-password', frontendUrl);
+            resetUrl.searchParams.set('token', resetToken);
+            resetUrl.searchParams.set('email', user.email);
+            const resetLink = resetUrl.toString();
+
 
             await sendEmail(
                 user.email,
