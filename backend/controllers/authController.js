@@ -28,7 +28,11 @@ const signup_post =async (req,res,next)=>{
 
         await user.save();
 
-        const verificationLink=`http://localhost:5173/verify-email?token=${verificationToken}&email=${user.email}`;
+        const frontendUrl = process.env.CLIENT_URL;
+        const verificationUrl = new URL('/verify-email', frontendUrl);
+        verificationUrl.searchParams.set('token', verificationToken);
+        verificationUrl.searchParams.set('email', user.email);
+        const verificationLink = verificationUrl.toString();
 
         await sendEmail(
             user.email,
